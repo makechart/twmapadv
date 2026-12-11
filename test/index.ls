@@ -60,6 +60,12 @@ interactions-is = (want) -> (c) ->
   got = JSON.stringify c.interactions!
   if got != JSON.stringify(want) => throw new Error("interactions: #got, 應為 #{JSON.stringify want}")
 
+# 樣式預設集 ( mod.styles ): 直接拿 mod 裡的 config 套, 跟網站一樣只合併部分設定
+style = (id) -> (c) ->
+  c.config c.mod.styles.find(-> it.id == id).config
+  c.resize!
+  c.render!
+
 mctest.suite do
   size: [480, 480]
   normalize: [[/tmap-grad-[a-z0-9]+/g, "tmap-grad-x"], [/tmap-clip-[a-z0-9]+/g, "tmap-clip-x"]]
@@ -192,3 +198,16 @@ mctest.suite do
     # 單一鄉鎮 ( county/<縣市>/<鄉鎮> ): 只有它與它的村里. 旗津區含東沙、南沙, 範圍只看主要的區塊
     * name: "town:single", block: {level: 'county/臺北市/大安區'}, config: {village: {mode: \all}}, steps: [national]
     * name: "town:overflow", block: {level: 'county/高雄市/旗津區'}, config: {village: {mode: \all}}, steps: [national]
+    # 樣式: 臺北市 ( 縣市圖 ) 與全國各一份
+    * name: "style:default", data: \full, steps: [style(\default)]
+    * name: "style:classes", data: \full, steps: [style(\classes)]
+    * name: "style:diverging", data: \full, steps: [style(\diverging)]
+    * name: "style:cartogram", data: \full, steps: [style(\cartogram)]
+    * name: "style:bubble", data: \full, steps: [style(\bubble)]
+    * name: "style:3d", data: \full, steps: [style('3d')]
+    * name: "style:national-default", block: {level: \town}, steps: [national, style('default')]
+    * name: "style:national-classes", block: {level: \town}, steps: [national, style('classes')]
+    * name: "style:national-diverging", block: {level: \town}, steps: [national, style('diverging')]
+    * name: "style:national-cartogram", block: {level: \town}, steps: [national, style('cartogram')]
+    * name: "style:national-bubble", block: {level: \town}, steps: [national, style('bubble')]
+    * name: "style:national-3d", block: {level: \town}, steps: [national, style('3d')]
