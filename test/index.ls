@@ -211,3 +211,5 @@ mctest.suite do
     * name: "style:national-cartogram", block: {level: \town}, steps: [national, style('cartogram')]
     * name: "style:national-bubble", block: {level: \town}, steps: [national, style('bubble')]
     * name: "style:national-3d", block: {level: \town}, steps: [national, style('3d')]
+    # twmap-town 頁 ( 全國, 內建 village.mode = all ) 套立體
+    * name: "style:national-towns-3d", block: {level: \town}, config: {village: {mode: \all}}, steps: [national, style('3d')]
