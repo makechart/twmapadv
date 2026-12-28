@@ -1,5 +1,10 @@
 # Change Logs
 
+## v0.0.11
+
+ - `palette` declares `inactive` rules for the editor: when regions are colored by value ( `color-by` value, or auto with a value field ) and not drawn as pies, the palette has no effect and the editor points to `heat.sequential` / `heat.diverging` instead
+
+
 ## v0.0.10
 
  - add `styles`: style presets for the makechart style panel - default, classes ( quantile, 5 steps ), diverging ( quantile, centered at the median ), cartogram, bubble and 3d ( lower columns, log heights, quantile colors, no labels ). they are config only, so they work on maps of every level
